@@ -1,0 +1,9 @@
+# Smoke test: pwctl run examples/smoke.txt
+start --headless
+goto https://example.com
+assert text "documentation examples"
+snap
+assert url "example.com"
+assert no-errors
+console
+close

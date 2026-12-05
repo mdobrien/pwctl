@@ -1,0 +1,17 @@
+{
+  "app_url": "http://localhost:3000",
+  "flows": {
+    "settings": "Settings"
+  },
+  "views": {
+    "home": "home-view"
+  },
+  "idb_name": "MyAppDB",
+  "login": {
+    "detect": ["sign in"],
+    "email": "test@example.com",
+    "session_endpoint": "/auth/test-session",
+    "supabase_url_page": "/config.js",
+    "wait_text": "Welcome"
+  }
+}

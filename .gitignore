@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local project config and run output
+pwctl.json
+screenshots/
+*.png

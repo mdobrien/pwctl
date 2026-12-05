@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Run the pwctl CLI with the repo's virtualenv when present, else system python3.
+# Resolves symlinks so `ln -s /path/to/pwctl/pwctl ~/bin/pwctl` works.
+set -euo pipefail
+
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+
+PYTHON="$DIR/.venv/bin/python"
+[ -x "$PYTHON" ] || PYTHON="python3"
+
+exec "$PYTHON" "$DIR/pwctl.py" "$@"
